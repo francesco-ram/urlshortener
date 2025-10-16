@@ -41,12 +41,6 @@ test:
 	@echo "\n1. Creating shortened URL..."
 	@curl -X POST http://localhost/shorten \
 		-H "Content-Type: application/json" \
-		-d '{"url": "https://www.example.com"}' | jq .
-	@echo "\n\n2. Testing custom short code..."
-	@curl -X POST http://localhost/shorten \
-		-H "Content-Type: application/json" \
 		-d '{"url": "https://www.google.com", "custom_code": "google"}' | jq .
-	@echo "\n\n3. Getting stats (use one of the short codes above)..."
-	@echo "Run: curl http://localhost/api/stats/{short_code} | jq ."
-	@echo "\n\n4. Testing redirect (use one of the short codes above)..."
-	@echo "Run: curl -L http://localhost/{short_code}"
+	@echo "Run: curl http://localhost/api/stats/google | jq ."
+	@echo "Run: curl -L http://localhost/google"
